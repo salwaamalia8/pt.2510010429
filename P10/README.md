@@ -36,3 +36,5 @@ Folder `p10` di repository `pt-NPM` berisi `sinilai_v08.cpp`. Lihat Modul Pertem
 ## Deklarasi AI
 
 Tuliskan AI yang digunakan, prompt, dan umpan balik AI
+## Deklarasi Penggunaan AI
+Pada pengerjaan tugas p10 ini saya memang memakai AI gemini untuk membantu membaca dari beberapa code yang masih belum paham serta alur fungsi yang ada di modul dan program. Setelah paham maksudnya saya tetap menyesuaikan dan menguji sendiri kodenya sebelum di-push ke repository
