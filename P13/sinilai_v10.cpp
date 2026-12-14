@@ -236,7 +236,6 @@ Mahasiswa bacaMahasiswa() {
     return m;
     // TODO 1: empat variabel lokal komponen, lalu bacaData(m.nama, m.npm, ...),
     // hitung m.nilai_akhir dan m.huruf, kembalikan m
-    
 }
 
 // Menerima salinan satu kotak: cukup satu parameter, bukan empat.
@@ -258,7 +257,6 @@ double rerataKelas(const Mahasiswa daftar[], int jumlah) {
     }
     return tot / jumlah;
     // TODO 2: salin rerataKelas v0.8; nilai_akhir[i] menjadi daftar[i].nilai_akhir
-    return 0;
 }
 
 int hitungLulus(const Mahasiswa daftar[], int jumlah) {
