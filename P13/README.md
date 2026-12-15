@@ -48,4 +48,4 @@ menunjukkan baris 1). Starter memberi 17 warning `unused parameter` yang hilang 
 Folder `p13` di repository `pt-NPM` berisi `sinilai_v10.cpp`. Lihat Modul Pertemuan 13 bagian E.
 
 ## Deklarasi AI
-tidak pakai AI tapi tanya teman, untuk menyankan bagian yang tidak paham oada todo 6-7 tapi dengan mencocokan modul
+Memakai AI dari chtgpt dan berdiskusi dengan teman sekelas saat menyusun sinilai v10 Bagian TODO 5–7 masih belum sepenuhnya saya pahami, jadi perlu terus latihan dan membaca ulang modul
