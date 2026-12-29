@@ -97,15 +97,43 @@ int bacaJumlah() {
 //         Fungsi ini TIDAK menerima parameter: nama dibuat di dalam dan dikembalikan lewat return.
 string bacaNama() {
     string nama;
+    bool sah = false;
     do {
-        cout << "nama:";
+        cout << "Nama      : ";
         getline(cin, nama);
-        if (nama.empty()){
-            cout << "nama tidak boleh kosong\n";
+
+        bool ada_huruf = false;
+        bool ada_angka = false;
+        for (size_t i = 0; i < nama.size(); i++) {
+            unsigned char ch = static_cast<unsigned char>(nama[i]);
+            if (nama[i] != ' ') {
+                ada_huruf = true;
+            }
+            if (isdigit(ch)) {
+                ada_angka = true;
+            }
         }
-    }   while (nama.empty());
-    for (size_t i=0; i < nama.size(); i++) {
-        nama[i] = static_cast<char>(tolower(static_cast<unsigned char>(nama[i])));
+
+        if (!ada_huruf) {
+            cout << "Nama tidak boleh kosong.\n";
+        } else if (ada_angka) {
+            cout << "Nama tidak boleh mengandung angka.\n";
+        } else {
+            sah = true;
+        }
+    } while (!sah);
+
+    bool awal_kata = true;
+    for (size_t i = 0; i < nama.size(); i++) {
+        unsigned char ch = static_cast<unsigned char>(nama[i]);
+        if (nama[i] == ' ') {
+            awal_kata = true;
+        } else if (awal_kata) {
+            nama[i] = static_cast<char>(toupper(ch));
+            awal_kata = false;
+        } else {
+            nama[i] = static_cast<char>(tolower(ch));
+        }
     }
     return nama;
 }
@@ -115,12 +143,12 @@ string bacaNama() {
 //         Pesan penolakan: "Harus angka 0 sampai 100. " diikuti label dan ": ". Kembalikan nilai yang sah.
 double bacaKomponen(string label) {
     double nilai = 0;
-    cout << label << ":";
+    cout << label << ": ";
     cin >> nilai;
     while (cin.fail() || nilai < 0 || nilai > 100) {
         cin.clear();
         cin.ignore(1000, '\n');
-        cout << "harus 0 sampai 100." << label << ":";
+        cout << "Harus angka 0 sampai 100. " << label << ": ";
         cin >> nilai;
     }
     return nilai;
@@ -180,14 +208,19 @@ void perbaruiPenghitung(char awal, int& a, int& b, int& c, int& d, int& e) {
 // TODO 6: pindahkan perulangan bersarang sebaran huruf v0.6 ke sini, termasuk baris judul "Sebaran huruf mutu:".
 //         Perhatikan a sampai e di sini pass by value: fungsi ini hanya membaca, tidak mengubah.
 void cetakSebaran(int a, int b, int c, int d, int e) {
-    int counts[5] = {a, b, c, d, e};
-    char grades[5] = {'A', 'B', 'C', 'D', 'E'};
-    cout << "\nsebaran huruf mutu:\n";
-    for (int i = 0; i < 5; i++) {
-        cout << grades[i] << " : ";
-        for (int j = 0; j < counts[i]; j++) {
+    cout << "\nSebaran huruf mutu:\n";
+    for (char huruf = 'A'; huruf <= 'E'; huruf++) {
+        int banyak = 0;
+        if (huruf == 'A') banyak = a;
+        else if (huruf == 'B') banyak = b;
+        else if (huruf == 'C') banyak = c;
+        else if (huruf == 'D') banyak = d;
+        else banyak = e;
+
+        cout << huruf << " | ";
+        for (int j = 0; j < banyak; j++) {
             cout << "#";
         }
-        cout << " (" << counts[i] << ")\n";
+        cout << " " << banyak << "\n";
     }
 }
