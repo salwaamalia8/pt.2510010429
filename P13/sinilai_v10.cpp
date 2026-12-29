@@ -293,12 +293,9 @@ void tukarMahasiswa(Mahasiswa& a, Mahasiswa& b) {
 void urutkanMenurun(Mahasiswa daftar[], int jumlah) {
     // TODO 5: selection sort v0.8, tetapi empat tukar menjadi satu tukarMahasiswa
     for (int i = 0; i < jumlah - 1; i++) {
-        for (int j = i + 1; j < jumlah; j++) {
-            if (daftar[j].nilai_akhir < daftar[i].nilai_akhir) {
-                Mahasiswa sementara = daftar[i];
-                daftar[i] = daftar[j];
-                daftar[j] = sementara;
-            }
+        int t = indeksTertinggi(daftar, i, jumlah);
+        if (t != i) {
+            tukarMahasiswa(daftar[i], daftar[t]);
         }
     }
 }
